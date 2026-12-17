@@ -1,0 +1,106 @@
+@font-face { font-family: Ubuntu; font-weight: 400; src: url(fonts/Ubuntu-Regular.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 500; src: url(fonts/Ubuntu-Medium.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 700; src: url(fonts/Ubuntu-Bold.ttf); }
+
+:root { --azul: #243956; --laranja: #EE7828; --laranja-escuro: #C85F16; --areia: #EFEAE4; --grafite: #14202E; --cinza: #5B6B7C; --linha: #D8D2C8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--areia); color: var(--grafite); font: 16px/1.4 Ubuntu, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+a { color: var(--azul); }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: env(safe-area-inset-top) 14px 0; background: var(--azul); color: var(--areia); border-bottom: 3px solid var(--laranja); }
+header strong { flex: 1; font-weight: 500; font-size: 18px; }
+header a { color: var(--areia); text-decoration: none; }
+header .volta { font-size: 34px; line-height: 1; padding: 0 12px 6px 2px; }
+header.capa { position: relative; flex-direction: column; gap: 0; padding: calc(env(safe-area-inset-top) + 12px) 14px 14px; border-bottom-width: 4px; }
+header.capa .acao { position: absolute; top: calc(env(safe-area-inset-top) + 4px); right: 8px; display: flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 14px; }
+header.capa img { width: 48px; height: auto; }
+header.capa h1 { margin: 4px 0 0; font-size: 24px; line-height: 1.1; letter-spacing: 3px; }
+header.capa span { font-size: 12px; letter-spacing: 6px; margin-right: -6px; color: var(--laranja); }
+main { max-width: 640px; margin: 0 auto; padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
+
+.b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 14px; font: 500 15px Ubuntu, sans-serif; text-align: center; text-decoration: none; color: var(--azul); background: #fff; border: 1px solid var(--azul); border-radius: 2px; cursor: pointer; }
+.b.forte { background: var(--azul); color: #fff; }
+.b.perigo { color: #A32020; border-color: #A32020; }
+.b.largo { display: flex; width: 100%; margin: 10px 0; }
+.b.alto { min-height: 64px; font-size: 17px; }
+.b:disabled { opacity: .55; }
+.elo { min-height: 40px; padding: 6px 2px; font: 500 14px Ubuntu, sans-serif; color: var(--azul); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.elo.perigo, .alerta { color: #A32020; }
+.arquivo { position: relative; }
+.arquivo input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.linha { display: flex; gap: 8px; align-items: stretch; margin: 10px 0; }
+.linha.dupla { margin-top: 0; }
+.cresce { flex: 1; min-width: 0; }
+.esp { flex: 1; }
+
+label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; color: var(--azul); }
+label i { font-weight: 400; font-style: normal; color: var(--cinza); }
+label.b { font-size: 15px; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 10px; font: 16px Ubuntu, sans-serif; color: var(--grafite); background: #fff; border: 1px solid var(--linha); border-radius: 2px; }
+textarea { resize: vertical; }
+input.dinheiro { font-size: 24px !important; font-weight: 700; color: var(--azul) !important; }
+input:focus, select:focus, textarea:focus, .b:focus-visible, .elo:focus-visible { outline: 2px solid var(--laranja); outline-offset: 0; }
+input[type=search] { margin: 0 0 10px !important; }
+
+.troca { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 12px; border: 1px solid var(--azul); border-radius: 2px; overflow: hidden; }
+.troca a { display: flex; align-items: center; justify-content: center; min-height: 44px; background: #fff; text-decoration: none; font-weight: 500; }
+.troca a.ativa { background: var(--azul); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 10px; }
+.chips:empty { display: none; }
+.chips button { max-width: 100%; min-height: 38px; padding: 6px 12px; font: 13px Ubuntu, sans-serif; text-align: left; color: var(--azul); background: #fff; border: 1px solid var(--linha); border-left: 4px solid var(--laranja); border-radius: 2px; overflow-wrap: anywhere; cursor: pointer; }
+fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--azul); }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.opcoes label { position: relative; margin: 0; }
+.opcoes input { position: absolute; opacity: 0; }
+.opcoes span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px; font-size: 13px; background: #fff; border: 1px solid var(--linha); border-radius: 2px; }
+.opcoes input:checked + span { background: var(--azul); border-color: var(--azul); color: #fff; }
+.opcoes input:focus-visible + span { outline: 2px solid var(--laranja); }
+.opc { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 400; color: var(--grafite); }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--azul); flex: none; }
+.eco { margin: -4px 0 10px; font-size: 13px; color: var(--laranja-escuro); }
+.eco.alerta { color: #A32020; font-weight: 500; }
+.eco:empty { display: none; }
+.item-form + .item-form { padding-top: 12px; border-top: 2px solid var(--linha); }
+.parcela { display: grid; grid-template-columns: 68px 1fr 36px; gap: 0 6px; align-items: center; margin-bottom: 6px; }
+.parcela input { margin: 0 !important; }
+.parcela button { min-height: 48px; text-decoration: none; }
+.parcela small { grid-column: 2 / 4; min-height: 4px; font-size: 13px; color: var(--laranja-escuro); }
+.painel { margin-bottom: 10px; background: #fff; border: 1px solid var(--linha); border-radius: 2px; }
+.painel > summary { min-height: 46px; padding: 12px; font-size: 14px; font-weight: 500; color: var(--azul); cursor: pointer; }
+.painel > div { padding: 0 12px 4px; }
+.rodape-fixo { position: sticky; bottom: 0; margin: 0 -14px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--areia); border-top: 1px solid var(--linha); }
+.rodape-fixo .b { margin: 0; min-height: 54px; font-size: 16px; }
+
+.mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mes b { font-weight: 500; color: var(--azul); }
+.mes .b { min-height: 44px; min-width: 48px; font-size: 20px; }
+.resumo { padding: 10px 12px; margin-bottom: 10px; background: #fff; border-left: 6px solid var(--laranja); }
+.resumo b { display: block; font-size: 22px; color: var(--azul); }
+.resumo small { display: block; font-size: 12px; color: var(--cinza); }
+.item { display: block; margin-bottom: 8px; padding: 10px 12px; color: var(--grafite); background: #fff; border-radius: 2px; text-decoration: none; overflow-wrap: anywhere; }
+.alto-item { display: flex; gap: 10px; justify-content: space-between; }
+.alto-item b { font-weight: 500; color: var(--azul); }
+.alto-item .valor { white-space: nowrap; }
+.item small { display: block; font-size: 13px; color: var(--cinza); }
+.item em { font-style: normal; font-weight: 500; }
+.item em.aberto { color: var(--laranja-escuro); }
+
+.ficha { margin-bottom: 10px; padding: 14px; background: #fff; border-top: 4px solid var(--azul); border-radius: 2px; overflow-wrap: anywhere; }
+.ficha p { margin: 0 0 8px; }
+.valor-grande { font-size: 30px; font-weight: 700; color: var(--azul); }
+.nota, .vazio, .ficha small { font-size: 13px; color: var(--cinza); }
+.vazio { padding: 26px 0; text-align: center; }
+.centro { margin-top: 18px; text-align: center; }
+.aviso-ficha { margin: 0 0 12px; padding: 8px 10px; font-size: 13px; background: #fff; border-left: 4px solid var(--laranja); }
+.aviso-ficha .elo { min-height: 0; padding: 0; font-size: 13px; }
+h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 500; color: var(--azul); }
+.assinatura { display: block; max-width: 100%; max-height: 110px; margin-bottom: 4px; padding: 8px; background: #fff; border: 1px solid var(--linha); }
+.lembra { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 0; border-top: 1px solid var(--linha); font-size: 14px; overflow-wrap: anywhere; }
+.lembra span { min-width: 0; }
+
+dialog { width: min(92vw, 400px); border: 0; border-top: 4px solid var(--laranja); border-radius: 2px; padding: 16px; font-family: Ubuntu, sans-serif; }
+dialog::backdrop { background: rgba(20, 32, 46, .55); }
+dialog h3 { margin: 0 0 8px; font-size: 17px; font-weight: 500; color: var(--azul); }
+#toast { position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 20; max-width: 600px; margin: 0 auto; padding: 12px 14px; font-size: 14px; color: #fff; background: var(--grafite); border-radius: 2px; }
